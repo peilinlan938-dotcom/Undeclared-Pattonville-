@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undeclared</title>
+<meta name="description" content="Student-built guide to finding your interests, opportunities, and people, made at Pattonville High School.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="night-lake.jpg">
+<style>
+:root{
+  --night:#0D2426;
+  --night-2:#12302F;
+  --mist:#2E5150;
+  --moon:#EBCB8B;
+  --moon-hi:#FBE7BC;
+  --text:#E9E5D8;
+  --text-soft:#A9BDB7;
+  --line:rgba(235,203,139,.3);
+  --display:"Marcellus","Newsreader",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night);overflow-x:clip;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--moon-hi);outline-offset:4px;border-radius:8px}
+
+/* ---------- custom cursor ---------- */
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor, html.has-cursor *{cursor:none !important}
+}
+.cursor{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+  background:var(--moon-hi);box-shadow:0 0 14px rgba(251,231,188,.7);
+  transition:width .28s ease,height .28s ease,margin .28s ease,background .28s ease,border-color .28s ease;opacity:0}
+.cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(251,231,188,.12);border:1px solid rgba(251,231,188,.75);box-shadow:0 0 24px rgba(251,231,188,.35)}
+.cursor.on{opacity:1}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--night)}
+.world{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.world img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.glow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side, rgba(251,226,170,.42), rgba(251,226,170,.12) 55%, transparent 100%);
+  animation:breathe 7s ease-in-out infinite}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg, rgba(10,28,30,.62) 0%, rgba(10,28,30,.18) 32%, transparent 50%),
+    linear-gradient(180deg, transparent 72%, rgba(13,36,38,.9) 100%)}
+.intro .world{animation:arrive 3.2s cubic-bezier(.2,.7,.2,1) both}
+.intro .titleblock > *{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.intro .titleblock > *:nth-child(2){animation-delay:.35s}
+.intro .titleblock > *:nth-child(3){animation-delay:.55s}
+.intro .titleblock > *:nth-child(4){animation-delay:.75s}
+.intro .spot{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(1.1s + var(--d,0s))}
+
+/* light points placed on the painting */
+.spot{position:absolute;transform:translate(-6px,-50%);display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);z-index:2}
+.spot.left{flex-direction:row-reverse;transform:translate(calc(-100% + 6px),-50%)}
+.spot .dot{position:relative;width:12px;height:12px;border-radius:50%;background:var(--moon-hi);box-shadow:0 0 0 0 rgba(251,231,188,.6),0 0 16px rgba(251,231,188,.9);flex:none;animation:pulse 2.8s ease-out infinite;animation-delay:var(--d,0s)}
+.spot .lbl{display:flex;flex-direction:column;padding:8px 14px 9px;border-radius:14px;
+  background:linear-gradient(140deg,rgba(18,48,47,.62),rgba(18,48,47,.3));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,240,210,.12);
+  transition:padding .35s ease, background .35s ease}
+.spot .name{font-family:var(--display);font-size:17px;letter-spacing:.06em;white-space:nowrap;color:var(--moon-hi)}
+.spot .desc{max-width:0;max-height:0;overflow:hidden;opacity:0;font-size:15px;line-height:1.4;color:var(--text);transition:max-width .4s ease,max-height .4s ease,opacity .3s ease,margin .3s ease}
+.spot:hover .desc,.spot:focus-visible .desc{max-width:250px;max-height:90px;opacity:1;margin-top:4px}
+.spot:hover .lbl,.spot:focus-visible .lbl{background:linear-gradient(140deg,rgba(18,48,47,.85),rgba(18,48,47,.55))}
+.spot.senior .dot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7),0 0 22px rgba(251,231,188,1)}
+
+.titleblock{position:absolute;left:max(28px,6.5vw);top:clamp(96px,17vh,180px);max-width:min(560px,86vw);z-index:3}
+.titleblock h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,8.4vw,128px);line-height:.92;letter-spacing:.02em;margin:0 0 22px;
+  color:var(--moon-hi);text-shadow:0 0 40px rgba(235,203,139,.25)}
+.titleblock .slogan{font-size:clamp(20px,1.9vw,26px);line-height:1.35;margin:0 0 12px;color:var(--text);max-width:24ch}
+.titleblock .sub{font-size:17px;color:var(--text-soft);margin:0 0 22px;max-width:40ch}
+.titleblock .hint{font-size:15px;color:var(--moon);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.titleblock .hint::before{content:"";width:28px;height:1px;background:var(--moon)}
+
+/* ---------- bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:12px;padding:22px max(22px,4vw);pointer-events:none;transition:background .4s ease}
+.bar > *{pointer-events:auto}
+.bar.solid{background:rgba(13,36,38,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.mark{font-family:var(--display);font-size:20px;letter-spacing:.1em;text-decoration:none;margin-right:auto;color:var(--moon-hi)}
+.pill{font:inherit;font-size:15px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+  background:linear-gradient(140deg,rgba(255,240,210,.08),rgba(255,240,210,.02));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  display:flex;align-items:center;gap:9px;text-decoration:none}
+.pill .beam{width:7px;height:7px;border-radius:50%;background:var(--moon-hi);animation:beacon 2.4s infinite}
+.pill .short{display:none}
+.sound{width:40px;height:40px;padding:0;justify-content:center}
+.sound[aria-pressed="true"]{color:var(--moon-hi);border-color:rgba(251,231,188,.7)}
+
+/* ---------- module list (always available; the only way in on small screens) ---------- */
+.places{position:absolute;left:0;right:0;bottom:0;z-index:3;display:none;gap:10px;padding:0 16px 18px;overflow-x:auto;scrollbar-width:none}
+.places::-webkit-scrollbar{display:none}
+.places a{flex:none;font-family:var(--display);font-size:15px;letter-spacing:.05em;color:var(--moon-hi);text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(18,48,47,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* ---------- below the painting ---------- */
+.sheet{position:relative;padding:clamp(80px,12vw,150px) max(24px,7vw) 48px;background:linear-gradient(180deg,var(--night) 0%,#0A1D1F 100%)}
+.inner{max-width:1080px;margin:0 auto}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start;margin-bottom:clamp(72px,9vw,120px)}
+.why h2,.steps-head{font-family:var(--display);font-weight:400;letter-spacing:.02em;color:var(--moon-hi);margin:0}
+.why h2{font-size:clamp(34px,4.2vw,52px);line-height:1.05}
+.why .aside{font-style:italic;color:var(--moon);margin-top:16px;font-size:20px}
+.why p{font-size:20px;line-height:1.7;margin:0 0 1.1em;max-width:62ch}
+.why p:last-child{margin-bottom:0}
+.steps-head{font-size:clamp(28px,3vw,38px);margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:80px}
+.slot{padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,240,210,.06),rgba(255,240,210,.01));box-shadow:inset 0 1px 0 rgba(255,240,210,.08), 0 20px 40px rgba(0,0,0,.25)}
+.slot .n{font-family:var(--display);font-size:30px;color:var(--moon);margin-bottom:8px}
+.slot h3{font-family:var(--display);font-weight:400;font-size:23px;letter-spacing:.03em;margin:0 0 8px}
+.slot p{margin:0 0 22px;color:var(--text-soft)}
+.go{display:inline-flex;font:inherit;font-size:16px;color:var(--night);text-decoration:none;padding:11px 20px;border-radius:12px;border:0;background:linear-gradient(180deg,var(--moon-hi),var(--moon));box-shadow:0 8px 20px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6)}
+footer{border-top:1px solid rgba(235,203,139,.18);padding-top:22px;color:var(--text-soft);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer em{color:var(--moon)}
+
+@keyframes arrive{from{opacity:0;transform:var(--base) scale(1.09)}to{opacity:1;transform:var(--base) scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,231,188,.55),0 0 16px rgba(251,231,188,.9)}70%{box-shadow:0 0 0 16px rgba(251,231,188,0),0 0 16px rgba(251,231,188,.9)}100%{box-shadow:0 0 0 0 rgba(251,231,188,0),0 0 16px rgba(251,231,188,.9)}}
+@keyframes beacon{0%{box-shadow:0 0 0 0 rgba(251,231,188,.8)}70%{box-shadow:0 0 0 9px rgba(251,231,188,0)}100%{box-shadow:0 0 0 0 rgba(251,231,188,0)}}
+@media (prefers-reduced-motion:reduce){
+  .intro .world,.intro .titleblock > *,.intro .spot{animation:none}
+  .glow,.spot .dot,.pill .beam{animation:none}
+}
+@media (max-width:860px){
+  .spot{display:none}
+  .places{display:flex}
+  .titleblock{top:92px;left:22px;right:22px}
+  .titleblock .hint{display:none}
+  .shade{background:linear-gradient(180deg, rgba(10,28,30,.75) 0%, rgba(10,28,30,.2) 45%, rgba(13,36,38,.85) 100%)}
+  .why,.steps{grid-template-columns:1fr}
+  .pill.senior-chip .txt{display:none}
+  .pill.senior-chip .short{display:inline}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="./">Undeclared</a>
+  <a class="pill senior-chip" href="https://docs.google.com/document/d/1a4bgH2Rbjp3iKDCU7keM_D54nvaoE2mg8N05P-JPgfw/edit?usp=drivesdk" target="_blank" rel="noopener"><span class="beam" aria-hidden="true"></span><span class="txt">Seniors: start here</span><span class="short">Seniors</span></a>
+  <button class="pill sound" type="button" id="sound" aria-pressed="false" aria-label="Turn sound on">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="waves" d="M16.5 8.5c1.3 1 2 2.2 2 3.5s-.7 2.5-2 3.5" opacity=".3"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="hero intro" aria-label="Undeclared">
+    <div class="world" id="world">
+      <img src="night-lake.jpg" alt="Night lake under one full moon, with one lit pavilion among pines, mountains in the mist, and one small boat on the water." width="2640" height="1486">
+      <div class="glow" style="left:31%;top:24%;width:30%;height:52%"></div>
+      <div class="glow" style="left:58%;top:52%;width:8%;height:9%;animation-duration:3.4s"></div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+
+    <div class="titleblock">
+      <h1>Undeclared</h1>
+      <p class="slogan">Find your question. Find your direction. Find your people.</p>
+      <p class="sub">Student-built guide to finding your interests, opportunities, and people.</p>
+      <p class="hint">Follow the lights on the water</p>
+    </div>
+
+    <!-- light points; x/y are positions on the painting, in percent -->
+    <div id="spots">
+      <a class="spot" data-x="21.2" data-y="70.8" style="--d:0s" href="discover.html">
+        <span class="dot"></span><span class="lbl"><span class="name">Discover Yourself</span><span class="desc">Start with your own story and notice what you have not put into words yet.</span></span>
+      </a>
+      <a class="spot" data-x="60.3" data-y="45.2" style="--d:.3s" href="opportunity-lab.html">
+        <span class="dot"></span><span class="lbl"><span class="name">Opportunity Lab</span><span class="desc">Find programs, competitions, and research near St. Louis.</span></span>
+      </a>
+      <a class="spot left" data-x="86.5" data-y="63.5" style="--d:.45s" href="peer-hub.html">
+        <span class="dot"></span><span class="lbl"><span class="name">Peer Hub</span><span class="desc">Find people who want to make the same thing you do.</span></span>
+      </a>
+      <a class="spot senior" data-x="54.5" data-y="29" style="--d:.6s" href="https://docs.google.com/document/d/1a4bgH2Rbjp3iKDCU7keM_D54nvaoE2mg8N05P-JPgfw/edit?usp=drivesdk" target="_blank" rel="noopener">
+        <span class="dot"></span><span class="lbl"><span class="name">College Playbook</span><span class="desc">For seniors: how applications are actually read.</span></span>
+      </a>
+    </div>
+
+    <nav class="places" aria-label="Places">
+      <a href="discover.html">Discover Yourself</a>
+      <a href="opportunity-lab.html">Opportunity Lab</a>
+      <a href="peer-hub.html">Peer Hub</a>
+      <a href="https://docs.google.com/document/d/1a4bgH2Rbjp3iKDCU7keM_D54nvaoE2mg8N05P-JPgfw/edit?usp=drivesdk" target="_blank" rel="noopener">College Playbook</a>
+    </nav>
+  </section>
+
+  <section class="sheet" aria-labelledby="why-h">
+    <div class="inner">
+      <div class="why">
+        <div>
+          <h2 id="why-h">Why now</h2>
+        </div>
+        <div class="why-text">
+          <p>If you are not sure what direction to take, you are not alone. Many students today struggle to choose their direction when no one can tell them which paths are stable, affordable, or realistic for them. Society tends to reward progress that people can see, so students learn to look successful before they know where they are going. Many do not know whether they actually like the fields they plan to study or engage in. Some families pay for expensive programs or private consultants to fill that gap, and applicants from wealthier families list more activities on selective college applications. But most students have few resources and limited knowledge of what is out there, and most public high schools cannot give personal guidance to each student. Therefore, many students choose their path by pressure instead of interest.</p>
+          <p>To make more time to choose, act, and adjust our choices, we need to start this as early as possible. Not every student wants to achieve, but every student deserves the opportunity to learn about the paths and find one for themselves. This takes time to figure out and the chance to try things in the real world, not just in the classroom. The cost of starting late is also rising. Recent college graduates face the weakest entry-level job market since the pandemic, and more than 40% of employed graduates work in jobs that do not require their degree. Meanwhile, students whose families can pay for private counselors receive extra guidance that others do not. High school is the stage where students can still explore, test, and change direction at little cost, and where early exploration can open doors to colleges and programs that truly fit them. This work should begin here, at Pattonville.</p>
+        </div>
+      </div>
+
+      <h2 class="steps-head">Three ways to start</h2>
+      <div class="steps">
+        <div class="slot"><div class="n">1</div><h3>Start your story</h3><p>Talk through moments from your own life and notice what you have not put into words yet.</p><a class="go" href="discover.html">Start your story</a></div>
+        <div class="slot"><div class="n">2</div><h3>Post in Peer Hub</h3><p>Share what you want to build, or what you can help with, and find people to work with.</p><a class="go" href="peer-hub.html">Open Peer Hub</a></div>
+        <div class="slot"><div class="n">3</div><h3>Pass it on</h3><p>Send this to one friend who does not know what they want yet.</p><button class="go" type="button" id="share">Copy the link</button></div>
+      </div>
+
+      <footer>
+        <span>Undeclared. Independent Student Project, Pattonville High School. Version 1.0, November 2026.</span>
+        <em>Built at Pattonville by someone who wished this existed.</em>
+        <a href="credits.html">Credits</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const IW = 2640, IH = 1486;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lite = reduce || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const hero = document.querySelector('.hero'), world = document.getElementById('world');
+  const spots = [...document.querySelectorAll('.spot')];
+
+  /* ---- cover the screen with the painting; light points ride on it ---- */
+  let W=0,H=0,S=1,ox=0,oy=0;
+  function layout(){
+    const vw = hero.clientWidth, vh = hero.clientHeight;
+    S = Math.max(vw/IW, vh/IH) * 1.04;          // small overscan for parallax
+    W = IW*S; H = IH*S;
+    const focusX = vw < 860 ? .55 : .5;           // phones keep the moon and pavilion in view
+    ox = Math.min(0, Math.max(vw - W, vw/2 - W*focusX)); oy = (vh - H)/2;
+    world.style.width = W+'px'; world.style.height = H+'px';
+    world.style.setProperty('--base', `translate(${ox}px,${oy}px)`);
+    world.style.transform = `translate(${ox}px,${oy}px)`;
+    spots.forEach(s => { s.style.left = (+s.dataset.x)+'%'; s.style.top = (+s.dataset.y)+'%'; world.appendChild(s); });
+    fxResize();
+  }
+
+  /* ---- pointer parallax ---- */
+  let tx=0, ty=0, cx=0, cy=0;
+  addEventListener('pointermove', e => { tx = (e.clientX/innerWidth - .5); ty = (e.clientY/innerHeight - .5); }, {passive:true});
+
+  /* ---- ambient light: drifting gold dust, rising lantern sparks, water shimmer ---- */
+  const fx = document.getElementById('fx'), g = fx.getContext('2d');
+  let dpr = 1, motes = [], sparks = [];
+  function fxResize(){
+    dpr = Math.min(devicePixelRatio || 1, lite ? 1 : 1.75);
+    fx.width = hero.clientWidth*dpr; fx.height = hero.clientHeight*dpr;
+    const n = lite ? 60 : 160;
+    motes = Array.from({length:n}, () => ({ x:Math.random(), y:Math.random()*.7, r:.4+Math.random()*1.6, s:.002+Math.random()*.006, p:Math.random()*6.28 }));
+    sparks = Array.from({length: lite ? 18 : 46}, () => newSpark(true));
+  }
+  function newSpark(scatter){ return { x:.56+Math.random()*.2, y: scatter ? .45+Math.random()*.25 : .66, v:.012+Math.random()*.02, life:Math.random(), r:.6+Math.random()*1.4 }; }
+  const toScreen = (px, py) => [ (ox + px*W + cx*-14) , (oy + py*H + cy*-10) ];
+
+  let last = performance.now();
+  function frame(now){
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    cx += (tx-cx)*.05; cy += (ty-cy)*.05;
+    if (!reduce && !hero.classList.contains('intro')) world.style.transform = `translate(${ox - cx*14}px,${oy - cy*10}px)`;
+
+    const w = fx.width, h = fx.height;
+    g.clearRect(0,0,w,h);
+    g.globalCompositeOperation = 'lighter';
+    // dust in the air
+    for (const m of motes){
+      m.p += dt*1.3; m.x += m.s*dt*.6; if (m.x > 1.02) m.x = -.02;
+      const a = .25 + .35*Math.sin(m.p);
+      const [sx, sy] = toScreen(m.x, m.y + Math.sin(m.p*.4)*.004);
+      g.fillStyle = `rgba(251,226,170,${a.toFixed(3)})`;
+      g.beginPath(); g.arc(sx*dpr, sy*dpr, m.r*dpr, 0, 6.283); g.fill();
+    }
+    // sparks rising from the pavilion lights
+    for (let i=0;i<sparks.length;i++){
+      const s = sparks[i]; s.y -= s.v*dt; s.life += dt*.25;
+      if (s.life > 1) { sparks[i] = newSpark(false); continue; }
+      const [sx, sy] = toScreen(s.x + Math.sin(s.life*6+i)*.004, s.y);
+      const a = Math.sin(s.life*3.14)*.8;
+      const grd = g.createRadialGradient(sx*dpr, sy*dpr, 0, sx*dpr, sy*dpr, s.r*5*dpr);
+      grd.addColorStop(0, `rgba(255,214,140,${a})`); grd.addColorStop(1, 'rgba(255,214,140,0)');
+      g.fillStyle = grd; g.beginPath(); g.arc(sx*dpr, sy*dpr, s.r*5*dpr, 0, 6.283); g.fill();
+    }
+    // shimmer on the moon's reflection
+    if (!lite){
+      const t = now/1000;
+      for (let k=0;k<14;k++){
+        const yy = .78 + k*.014, xx = .36 + Math.sin(t*.6 + k)*.015;
+        const [sx, sy] = toScreen(xx, yy);
+        const len = (60 + 40*Math.sin(t*1.3 + k*1.7)) * S * 3;
+        const a = .05 + .06*Math.max(0, Math.sin(t*1.1 + k*2.1));
+        g.fillStyle = `rgba(251,226,170,${a.toFixed(3)})`;
+        g.fillRect(sx*dpr, sy*dpr, len*dpr, 1.2*dpr);
+      }
+    }
+    g.globalCompositeOperation = 'source-over';
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', layout);
+  layout();
+  requestAnimationFrame(frame);
+  setTimeout(() => hero.classList.remove('intro'), reduce ? 0 : 3300);
+
+  /* ---- bar turns solid below the painting ---- */
+  const bar = document.querySelector('.bar');
+  addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > innerHeight*.8), {passive:true});
+
+  /* ---- cursor: small dot that follows with a little delay, grows over anything you can press ---- */
+  const cur = document.querySelector('.cursor');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
+    document.documentElement.classList.add('has-cursor');
+    let mx=innerWidth/2, my=innerHeight/2, px=mx, py=my;
+    addEventListener('pointermove', e => { mx=e.clientX; my=e.clientY; cur.classList.add('on'); }, {passive:true});
+    document.addEventListener('pointerleave', () => cur.classList.remove('on'));
+    document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a,button,[role="button"],input,textarea,select,label')));
+    (function follow(){ px += (mx-px)*.16; py += (my-py)*.16; cur.style.transform = `translate(${px}px,${py}px)`; requestAnimationFrame(follow); })();
+  }
+
+  /* ---- copy link ---- */
+  document.getElementById('share').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = 'Link copied'; }
+    catch { e.target.textContent = 'Copy failed. Use the address bar.'; }
+  });
+
+  /* ---- sound: water at night, off by default ---- */
+  const sb = document.getElementById('sound'); let ctx=null, gain=null;
+  sb.addEventListener('click', () => {
+    const on = sb.getAttribute('aria-pressed') !== 'true';
+    sb.setAttribute('aria-pressed', on); sb.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+    document.getElementById('waves').setAttribute('opacity', on ? 1 : .3);
+    if (on && !ctx){
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const len = ctx.sampleRate*4, buf = ctx.createBuffer(1,len,ctx.sampleRate), d = buf.getChannelData(0);
+      let lst=0; for (let i=0;i<len;i++){ const wn=Math.random()*2-1; lst=(lst+.02*wn)/1.02; d[i]=lst*3.2; }
+      const src = ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+      const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520;
+      gain = ctx.createGain(); gain.gain.value=0;
+      const swell = ctx.createGain(); swell.gain.value=.5;
+      const lfo = ctx.createOscillator(); lfo.frequency.value=.07; const amt = ctx.createGain(); amt.gain.value=.3;
+      lfo.connect(amt).connect(swell.gain); src.connect(lp).connect(swell).connect(gain).connect(ctx.destination); src.start(); lfo.start();
+    }
+    if (ctx){ ctx.resume(); gain.gain.setTargetAtTime(on ? .18 : 0, ctx.currentTime, .4); }
+  });
+})();
+</script>
+</body>
+</html>

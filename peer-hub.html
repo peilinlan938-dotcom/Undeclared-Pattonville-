@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peer Hub | Undeclared</title>
+<meta name="description" content="Find students to build with, or offer your help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --sky-0:#262A44;
+  --sky-1:#40456A;
+  --sky-2:#666B8E;
+  --sky-3:#7A7D9D;
+  --sky-4:#53557A;
+  --seam:#34354D;
+  --field-dark:#0C120D;
+  --cream:#FBF4EA;
+  --cream-soft:rgba(251,244,234,.76);
+  --cream-faint:rgba(251,244,234,.32);
+  --ink:#24263F;
+  --ink-soft:#5B5B76;
+  --gold:#E8C27A;
+  --display:"Marcellus",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
+  /* motion: enter fast then slow, leave slow then fast */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in:cubic-bezier(.7,0,.84,0);
+  --t-in:.36s;
+  --t-out:.24s;
+  --iri:conic-gradient(from var(--ang),#ffb6d5,#b9d9ff,#c6ffe6,#fff0b4,#e3c4ff,#ffb6d5);
+}
+*{box-sizing:border-box}
+html{background:var(--sky-0);scroll-behavior:smooth}
+body{margin:0;background:var(--sky-0);color:var(--cream);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-variant-numeric:oldstyle-nums}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{display:block}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:5px;border-radius:10px}
+
+/* film grain over everything, so photo and drawn parts feel like one surface */
+body::after{content:"";position:fixed;inset:-50%;z-index:150;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- page transition ---------- */
+.page{animation:pageIn var(--t-in) var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.leaving .page{animation:pageOut .3s var(--ease-in) both}
+@keyframes pageOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
+
+/* ---------- cursor ---------- */
+@media (hover:hover) and (pointer:fine){ html.has-cursor, html.has-cursor *{cursor:none !important} }
+.cursor{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;opacity:0;
+  transition:width .3s var(--ease-out),height .3s var(--ease-out),margin .3s var(--ease-out),opacity .2s}
+.cursor.big{width:42px;height:42px;margin:-21px 0 0 -21px}
+.cursor.on{opacity:1}
+
+/* ---------- iridescent hairline (used on glass) ---------- */
+.iri{position:relative}
+.iri::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--iri);opacity:.85;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:turn 14s linear infinite}
+@keyframes turn{to{--ang:360deg}}
+
+/* ---------- running head (like the top of a book page) ---------- */
+.runhead{position:absolute;z-index:40;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;
+  margin:0 max(20px,6vw);padding:26px 0 14px;border-bottom:1px solid var(--cream-faint);font-size:15px}
+.runhead .mark{font-family:var(--display);letter-spacing:.14em;text-decoration:none}
+.runhead .here{font-style:italic;color:var(--cream-soft)}
+.runhead nav{justify-self:end}
+.runhead nav a{text-decoration:none;color:var(--cream-soft);transition:color .2s}
+.runhead nav a:hover{color:var(--cream)}
+
+/* ---------- sky ---------- */
+.sky{position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 20%,var(--sky-2) 44%,var(--sky-3) 62%,var(--sky-4) 84%,var(--seam) 100%)}
+.moon{position:absolute;z-index:1;top:clamp(120px,17vh,170px);right:16vw;width:62px;height:62px;border-radius:50%;
+  box-shadow:0 0 50px 14px rgba(255,238,206,.16),0 0 160px 60px rgba(255,226,200,.08)}
+.moon img{width:100%;height:100%}
+
+/* ---------- opening ---------- */
+.hero{position:relative;z-index:2;min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:clamp(150px,20vh,200px) max(24px,6vw) clamp(70px,10vh,120px)}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(64px,10vw,150px);line-height:.92;letter-spacing:.02em;margin:0 0 38px}
+.hero .lines{font-style:italic;font-weight:300;font-size:clamp(21px,2.4vw,30px);line-height:1.45;margin:0 0 46px}
+.hero .lines span{display:block}
+.intro{max-width:34em;margin:0;text-align:justify;-webkit-hyphens:auto;hyphens:auto;color:var(--cream-soft);font-size:18.5px;line-height:1.7}
+.intro::first-letter{float:left;font-family:var(--display);font-size:3.9em;line-height:.82;padding:.06em .1em 0 0;color:var(--cream)}
+
+/* ---------- section heads ---------- */
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 26px;width:180px;color:var(--cream-faint)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:currentColor}
+.ornament i{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--cream-soft)}
+.zone-head{position:relative;z-index:3;text-align:center;padding:0 max(24px,6vw)}
+.zone-head h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,46px);letter-spacing:.02em;line-height:1.1;margin:0 0 10px}
+.zone-head p{margin:0;color:var(--cream-soft);font-size:16.5px;font-style:italic}
+.empty{position:relative;z-index:3;text-align:center;color:var(--cream-soft);font-style:italic;margin:40px 0}
+
+/* ---------- ideas: real clouds ---------- */
+.ideas{position:relative;padding:clamp(40px,8vh,90px) 0 clamp(60px,10vh,120px)}
+.clouds{position:relative;z-index:2;max-width:1280px;margin:clamp(30px,6vh,70px) auto 0;padding:0 max(12px,3vw)}
+.idea{position:relative;display:block;width:min(440px,90vw);margin:-40px 0 0 6%;padding:0;border:0;background:none;cursor:pointer;text-align:center;
+  animation:drift var(--d,46s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+.idea:first-child{margin-top:0}
+.idea:nth-child(2n){margin-left:auto;margin-right:8%}
+.idea:nth-child(3n){margin-left:26%}
+@keyframes drift{from{transform:translateX(-16px)}to{transform:translateX(18px)}}
+.idea img{width:100%;height:auto;pointer-events:none;user-select:none;transition:filter .4s var(--ease-out),transform .4s var(--ease-out)}
+.idea:hover img,.idea:focus-visible img{filter:brightness(1.08) saturate(1.06);transform:scale(1.03)}
+.words{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:62%;pointer-events:none;color:#2B2040;text-shadow:0 0 16px rgba(255,238,222,.5)}
+.words::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;top:-34%;bottom:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,228,.62),rgba(255,236,222,.34) 55%,rgba(255,236,222,0));filter:blur(6px)}
+.words .t{display:block;font-family:var(--display);font-size:clamp(21px,2.2vw,27px);line-height:1.15}
+.words .c{display:block;font-size:14.5px;font-style:italic;color:#44395E;margin-top:5px;line-height:1.25}
+.state{display:block;font-size:12.5px;font-style:italic;letter-spacing:.02em;margin-bottom:4px;opacity:.75}
+.state.full{color:#8A2E4A;opacity:1}
+.state.done{color:#2D5B55;opacity:1}
+.closed{opacity:.5}
+
+.bank{position:absolute;z-index:1;left:50%;bottom:0;width:min(1500px,150vw);transform:translateX(-50%);opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
+
+/* ---------- helpers: glass orbs over the field ---------- */
+.field{position:relative;background:var(--field-dark);overflow:hidden}
+.field .photo{position:absolute;inset:0;background:url(ph-field.jpg) 30% 40%/cover no-repeat}
+.field .photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--seam) 0%,rgba(52,53,77,.55) 12%,rgba(12,18,13,0) 30%,rgba(12,18,13,0) 50%,rgba(12,18,13,.55) 70%,rgba(12,18,13,.9) 86%,var(--field-dark) 100%)}
+.helpers-zone{position:relative;z-index:2;padding:clamp(60px,10vh,110px) 0 0;min-height:clamp(760px,110vh,1100px)}
+.orbs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px clamp(28px,4vw,70px);
+  width:min(820px,100%);margin:clamp(60px,10vh,120px) max(16px,6vw) 0 auto;padding:0 12px 120px}
+.helper{position:relative;display:flex;flex-direction:column;align-items:center}
+.helper:nth-child(3n+2){margin-top:90px}
+.helper:nth-child(3n+3){margin-top:30px}
+.float{animation:bob var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.string{display:block;width:48px;height:var(--sl,130px);margin:0 auto;overflow:visible;pointer-events:none}
+.person{display:block;width:calc(48px*var(--ps,1));height:calc(120px*var(--ps,1));margin:-2px auto 0;position:relative;left:calc(4px*var(--ps,1));pointer-events:none;
+  filter:drop-shadow(0 0 7px rgba(255,205,130,.28))}
+.orb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:200px;aspect-ratio:1;border-radius:50%;
+  padding:0 30px;border:0;cursor:pointer;color:var(--cream);text-align:center;isolation:isolate;
+  background:
+    radial-gradient(circle at 50% 115%,rgba(255,206,140,.32),rgba(255,206,140,0) 52%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.03) 50%,rgba(255,255,255,.12) 70%,rgba(255,255,255,.32) 100%);
+  -webkit-backdrop-filter:blur(4px) saturate(160%) brightness(1.1);backdrop-filter:blur(4px) saturate(160%) brightness(1.1);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -22px 44px rgba(255,214,150,.14),0 40px 60px -40px rgba(0,0,0,.9);
+  transition:transform .45s var(--ease-out)}
+.orb:hover,.orb:focus-visible{transform:scale(1.05)}
+/* thin film colors that slide around the edge */
+.orb::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--iri);opacity:.75;mix-blend-mode:screen;filter:blur(2px);
+  -webkit-mask:radial-gradient(circle,transparent 56%,#000 74%,#000 90%,transparent 100%);
+          mask:radial-gradient(circle,transparent 56%,#000 74%,#000 90%,transparent 100%);
+  animation:turn var(--spin,16s) linear infinite}
+/* slow liquid swirl inside */
+.orb::after{content:"";position:absolute;inset:14%;z-index:-1;border-radius:50%;opacity:.22;mix-blend-mode:screen;filter:blur(16px);
+  background:conic-gradient(from var(--ang),#ff9ccc,transparent 25%,#9fd4ff 45%,transparent 65%,#ffe49a 85%,#ff9ccc);
+  animation:turn 22s linear infinite reverse}
+.orb .spec{position:absolute;z-index:1;top:11%;left:20%;width:30%;height:15%;border-radius:50%;transform:rotate(-28deg);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0))}
+.orb .t{position:relative;z-index:2;font-family:var(--display);font-size:19px;line-height:1.18;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.orb .c{position:relative;z-index:2;font-size:13px;font-style:italic;line-height:1.3;margin-top:6px;color:var(--cream-soft);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.orb .state{position:relative;z-index:2;color:var(--cream-soft)}
+.orb .state.full{color:#FFB3C6}
+.orb .state.done{color:#B8F0E0}
+
+/* ---------- add yours ---------- */
+.add{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:clamp(30px,6vh,60px) max(24px,6vw) clamp(90px,14vh,150px);text-align:center}
+.add h2,.add p{text-shadow:0 2px 22px rgba(6,10,7,.8)}
+.add h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,54px);letter-spacing:.02em;margin:0 0 18px}
+.add p{color:var(--cream-soft);margin:0 auto 34px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--display);font-size:18px;letter-spacing:.03em;text-decoration:none;padding:15px 28px;border-radius:999px;
+  background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -24px rgba(0,0,0,.9);
+  transition:transform .35s var(--ease-out),background .3s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.add .note{font-size:15.5px;font-style:italic;margin-bottom:22px}
+.add .tell{font-size:16px;margin:0}
+.add .tell a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---------- colophon (like the end of a book) ---------- */
+footer{position:relative;z-index:2;background:var(--field-dark);margin:0 max(20px,6vw);padding:20px 0 40px;border-top:1px solid var(--cream-faint);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:15px;color:var(--cream-soft)}
+footer .who{font-style:italic}
+footer .end{font-family:var(--display);letter-spacing:.14em;color:var(--cream-faint)}
+footer a{justify-self:end;text-decoration:none}
+.foot-wrap{background:var(--field-dark)}
+
+/* ---------- detail card ---------- */
+.scrim{position:fixed;inset:0;z-index:90;background:rgba(16,16,32,.42);opacity:0;visibility:hidden;transition:opacity var(--t-out) var(--ease-in),visibility 0s var(--t-out)}
+.scrim.open{opacity:1;visibility:visible;transition:opacity var(--t-in) var(--ease-out),visibility 0s}
+.detail{position:fixed;z-index:100;left:50%;top:50%;width:min(540px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;
+  padding:34px 34px 30px;border-radius:26px;color:var(--ink);
+  background:rgba(252,248,244,.86);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+  box-shadow:0 40px 90px -40px rgba(10,8,30,.8);
+  opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.97);
+  transition:opacity var(--t-out) var(--ease-in),transform var(--t-out) var(--ease-in),visibility 0s var(--t-out)}
+.detail.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);
+  transition:opacity var(--t-in) var(--ease-out),transform var(--t-in) var(--ease-out),visibility 0s}
+.detail .x{position:absolute;z-index:2;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(36,38,63,.15);background:rgba(255,255,255,.7);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.detail .kind{font-size:14.5px;font-style:italic;color:var(--ink-soft);margin:0 0 8px}
+.detail .kind .state{display:inline;margin:0 0 0 8px}
+.detail h3{font-family:var(--display);font-weight:400;font-size:31px;line-height:1.1;margin:0 48px 16px 0}
+.detail .desc{margin:0 0 22px;font-size:18px}
+.detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px;border-top:1px solid rgba(36,38,63,.14);padding-top:18px}
+.detail dt{color:var(--ink-soft);font-style:italic}
+.detail dd{margin:0;overflow-wrap:anywhere}
+.detail dd a{color:var(--ink);text-underline-offset:3px}
+
+/* ---------- small screens ---------- */
+@media (max-width:760px){
+  .runhead{grid-template-columns:1fr auto}
+  .runhead .here{display:none}
+  .moon{right:10vw;width:46px;height:46px}
+  .intro{font-size:17.5px}
+  .idea,.idea:nth-child(n){width:min(92%,400px);margin:-30px auto 0}
+  .idea:first-child{margin-top:0}
+  .words{width:66%}
+  .words .t{font-size:19px}
+  .field .photo{background-position:22% 40%}
+  .orbs{width:100%;margin:60px 0 0;gap:12px 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;padding:10px 8px 170px}
+  .helper{flex:none}
+  .helper:nth-child(3n+2){margin-top:60px}
+  .helper:nth-child(3n+3){margin-top:20px}
+  .orb{width:112px;padding:0 14px}
+  .person{width:calc(30px*var(--ps,1));height:calc(75px*var(--ps,1))}
+  .string{width:30px}
+  .orb .t{font-size:13.5px}
+  .orb .c{display:none}
+  footer{grid-template-columns:1fr auto;row-gap:6px}
+  footer .end{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .idea,.float,.orb::before,.orb::after,.iri::before{animation:none}
+  .page{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="page">
+<main>
+  <div class="sky">
+    <header class="runhead">
+      <a class="mark" href="index.html">Undeclared</a>
+      <span class="here">Peer Hub</span>
+      <nav aria-label="Site"><a href="index.html">Home</a></nav>
+    </header>
+    <div class="moon" aria-hidden="true"><img src="ph-moon.png" alt=""></div>
+
+    <!-- ===== OPENING ===== -->
+    <section class="hero">
+      <h1>Peer Hub</h1>
+      <p class="lines">
+        <span>Can't find an opportunity that fits? Create one.</span>
+        <span>Idea too big for one person? Find peers and build it together.</span>
+      </p>
+      <p class="intro">Peer Hub connects you with other students at your school: see what others are doing, exchange ideas, learn from each other, and build something together. These collaborative projects (not clubs) can also become strong activities for college applications, scholarships, jobs, and personal growth.</p>
+    </section>
+
+    <!-- ===== IDEAS (clouds) ===== -->
+    <section class="ideas" aria-labelledby="ideasTitle">
+      <div class="zone-head">
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <h2 id="ideasTitle">Ideas looking for people</h2>
+        <p>Click any cloud to read more.</p>
+      </div>
+      <div class="clouds" id="clouds"></div>
+      <p class="empty" id="cloudsEmpty" hidden>No posts yet. Be the first to send one up.</p>
+      <img class="bank" src="ph-cloud-4.webp" alt="">
+    </section>
+  </div>
+
+  <div class="field">
+    <div class="photo" aria-hidden="true"></div>
+
+    <!-- ===== HELPERS (glass orbs) ===== -->
+    <section class="helpers-zone" aria-labelledby="helpTitle">
+      <div class="zone-head">
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <h2 id="helpTitle">People ready to help</h2>
+        <p>Click any balloon to read more.</p>
+      </div>
+      <div class="orbs" id="helpers"></div>
+      <p class="empty" id="helpersEmpty" hidden>No posts yet. Be the first to send one up.</p>
+    </section>
+
+    <!-- ===== ADD YOURS ===== -->
+    <section class="add" id="add">
+      <div class="ornament" aria-hidden="true"><i></i></div>
+      <h2>Add Yours</h2>
+      <p>Choose Share Your Idea if you're looking for people to build with, or Offer Your Help if you'd like to join someone else's project.</p>
+      <div class="actions">
+        <a class="btn iri" id="shareBtn" href="#" target="_blank" rel="noopener">Share Your Idea</a>
+        <a class="btn iri" id="helpBtn" href="#" target="_blank" rel="noopener">Offer Your Help</a>
+      </div>
+      <p class="note">(Only share what you're comfortable sharing. All posts are reviewed before they appear.)</p>
+      <p class="tell">Is your post full or finished? <a id="tellLink" href="#" target="_blank" rel="noopener">Tell us.</a></p>
+    </section>
+  </div>
+</main>
+
+<div class="foot-wrap">
+  <footer>
+    <span class="who">Undeclared, Independent Student Project</span>
+    <span class="end" aria-hidden="true">Peer Hub</span>
+    <span style="display:flex;gap:18px;justify-self:end"><a href="credits.html">Credits</a><a href="index.html">Home</a></span>
+  </footer>
+</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="detail iri" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="x" id="close" aria-label="Close"><svg width="13" height="13" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+  <div id="dBody"></div>
+</div>
+
+<script src="peer-hub.js"></script>
+<script>
+(function(){
+  const CFG = window.PEER_HUB || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- links ---------- */
+  ['shareBtn','helpBtn','tellLink'].forEach(id => { document.getElementById(id).href = CFG.formLink || '#'; });
+
+  /* ---------- small line above the title: Example, Full, or Completed ---------- */
+  function stateFor(p){
+    const l = (p.label||'').trim().toLowerCase();
+    if(l.startsWith('full')) return '<span class="state full">Full</span>';
+    if(l.startsWith('comp') || l.startsWith('fin')) return '<span class="state done">Completed</span>';
+    if(p.example) return '<span class="state">Example</span>';
+    return '';
+  }
+  const isClosed = p => /^(full|comp|fin)/i.test((p.label||'').trim());
+  const CLOUDS = ['ph-cloud-3.webp','ph-cloud-1.webp','ph-cloud-2.webp'];
+
+  /* ---------- render ---------- */
+  function render(posts){
+    const ideas = posts.filter(p => p.kind === 'idea');
+    const helps = posts.filter(p => p.kind === 'help');
+
+    const cloudsEl = document.getElementById('clouds');
+    cloudsEl.replaceChildren();
+    ideas.forEach((p,i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'idea' + (isClosed(p) ? ' closed' : '');
+      b.setAttribute('aria-label', p.title + ', read more');
+      b.style.setProperty('--d', (40 + (i*9)%20) + 's');
+      b.style.setProperty('--delay', (-i*11) + 's');
+      b.innerHTML = `<img src="${CLOUDS[i % CLOUDS.length]}" alt="">
+        <span class="words">${stateFor(p)}<span class="t">${esc(p.title)}</span><span class="c">${esc(p.category)}</span></span>`;
+      b.addEventListener('click', () => open(p, b));
+      cloudsEl.appendChild(b);
+    });
+    document.getElementById('cloudsEmpty').hidden = ideas.length > 0;
+
+    const helpersEl = document.getElementById('helpers');
+    helpersEl.replaceChildren();
+    helps.forEach((p,i) => {
+      const h = document.createElement('div');
+      h.className = 'helper' + (isClosed(p) ? ' closed' : '');
+      const sl = [118,150,96,134,108][i % 5], ps = [1,.92,1.06,.96,1][i % 5], sw = (i%2 ? -1 : 1);
+      h.style.setProperty('--sl', sl+'px'); h.style.setProperty('--ps', ps);
+      h.innerHTML = `
+        <div class="float" style="--d:${6 + (i%3)*1.4}s;--delay:${-i*1.7}s">
+          <button type="button" class="orb" style="--spin:${14 + (i%3)*4}s" aria-label="${esc(p.title)}, read more">
+            <span class="spec" aria-hidden="true"></span>
+            ${stateFor(p)}<span class="t">${esc(p.title)}</span><span class="c">${esc(p.category)}</span>
+          </button>
+          <svg class="string" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C ${20+9*sw} 36, ${20-9*sw} 84, 24 120" fill="none" stroke="rgba(255,236,206,.6)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <svg class="person" viewBox="0 0 40 100" aria-hidden="true">
+          <g fill="#060A07" stroke="#060A07" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25.6 31 C 27 24, 25.4 14, 24 5" fill="none" stroke-width="3.2"/>
+            <ellipse cx="19" cy="17.6" rx="9.5" ry="2.1" stroke="none"/>
+            <path d="M14.6 17 C 14.6 11.6, 23.4 11.6, 23.4 17 Z" stroke="none"/>
+            <circle cx="19" cy="22.6" r="4.7" stroke="none"/>
+            <path d="M13.2 29.4 C 15.4 27.4, 22.6 27.4, 24.8 29.4 L 29 64 L 31.4 97 L 7.4 97 L 9.2 64 Z" stroke-width="1.2"/>
+          </g>
+        </svg>`;
+      h.querySelector('.orb').addEventListener('click', e => open(p, e.currentTarget));
+      helpersEl.appendChild(h);
+    });
+    document.getElementById('helpersEmpty').hidden = helps.length > 0;
+  }
+
+  /* ---------- detail card ---------- */
+  const scrim = document.getElementById('scrim');
+  const detail = document.getElementById('detail');
+  const dBody = document.getElementById('dBody');
+  let lastFocus = null;
+  function contactHTML(c){
+    c = String(c||'').trim();
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return `<a href="mailto:${esc(c)}">${esc(c)}</a>`;
+    return esc(c);
+  }
+  function open(p, from){
+    lastFocus = from;
+    const who = [p.name, p.grade].filter(Boolean).join(', ');
+    const rows = [
+      ['Category', esc(p.category)],
+      ['Posted by', esc(who)],
+      ['Availability', esc(p.availability)],
+      ['Best way to reach you', p.contact ? contactHTML(p.contact) : '']
+    ].filter(r => r[1]);
+    dBody.innerHTML = `
+      <p class="kind">${p.kind==='idea' ? 'Idea looking for people' : 'Ready to help'}${stateFor(p)}</p>
+      <h3 id="dTitle">${esc(p.title)}</h3>
+      ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
+      <dl>${rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    scrim.classList.add('open');
+    detail.classList.add('open');
+    document.getElementById('close').focus({preventScroll:true});
+  }
+  function close(){
+    scrim.classList.remove('open');
+    detail.classList.remove('open');
+    if(lastFocus) lastFocus.focus({preventScroll:true});
+  }
+  document.getElementById('close').addEventListener('click', close);
+  scrim.addEventListener('click', close);
+  addEventListener('keydown', e => { if(e.key === 'Escape' && detail.classList.contains('open')) close(); });
+
+  /* ---------- posts from the Google Sheet ---------- */
+  function parseCSV(t){
+    const rows=[]; let row=[], f='', q=false;
+    for(let i=0;i<t.length;i++){
+      const c=t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(f); f=''; }
+      else if(c==='\n'){ row.push(f); rows.push(row); row=[]; f=''; }
+      else if(c!=='\r') f+=c;
+    }
+    if(f!=='' || row.length){ row.push(f); rows.push(row); }
+    return rows;
+  }
+  /* Finds each answer by the words in the question title, so the form can be edited freely. */
+  function toPosts(rows){
+    if(rows.length < 2) return [];
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const cols = test => head.map((h,i) => test(h) ? i : -1).filter(i => i >= 0);
+    const C = {
+      kind: cols(h => h.includes('would you like to post') || h.includes('post type')),
+      approved: cols(h => h === 'approved'),
+      label: cols(h => h === 'label'),
+      title: cols(h => h.includes('title')),
+      name: cols(h => h.includes('name') && !h.includes('title')),
+      grade: cols(h => h.includes('grade')),
+      availability: cols(h => h.includes('availab') || h.includes('free') || h === 'date'),
+      category: cols(h => h.includes('category')),
+      contact: cols(h => h.includes('reach') || h.includes('email') || h.includes('contact')),
+      time: cols(h => h.includes('timestamp'))
+    };
+    const used = new Set(Object.values(C).flat());
+    C.description = cols(h => /(describ|detail|about|explain|tell|need|offer|looking|help with)/.test(h)).filter(i => !used.has(i));
+    const pick = (r, list) => { for(const i of list){ const v = (r[i]||'').trim(); if(v) return v; } return ''; };
+
+    return rows.slice(1).map(r => {
+      const k = pick(r, C.kind).toLowerCase();
+      const kind = k.includes('help') ? 'help' : (k.includes('idea') ? 'idea' : '');
+      const ok = C.approved.length ? /^(y|yes|true|x|✓|✔|approved)$/i.test(pick(r, C.approved)) : true;
+      return {
+        kind, ok,
+        title: pick(r, C.title),
+        name: pick(r, C.name),
+        grade: pick(r, C.grade),
+        availability: pick(r, C.availability),
+        category: pick(r, C.category),
+        contact: pick(r, C.contact),
+        description: pick(r, C.description),
+        label: pick(r, C.label),
+        time: Date.parse(pick(r, C.time)) || 0
+      };
+    }).filter(p => p.kind && p.ok && p.title).sort((a,b) => b.time - a.time);
+  }
+
+  const examples = CFG.showExamples === false ? [] : (CFG.examples || []).map(e => ({...e, example:true}));
+  const mine = CFG.posts || [];
+  render([...mine, ...examples]);
+  if(CFG.sheetCsv){
+    fetch(CFG.sheetCsv, {cache:'no-store'})
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => render([...mine, ...toPosts(parseCSV(t)), ...examples]))
+      .catch(() => {});
+  }
+
+  /* ---------- page transition to other pages (no white flash) ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if(!a || a.target==='_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if(!href || href.startsWith('#') || /^https?:/i.test(href) || href.startsWith('mailto:')) return;
+    e.preventDefault();
+    if(reduce){ location.href = href; return; }
+    document.body.classList.add('leaving');
+    setTimeout(() => { location.href = href; }, 300);
+  });
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+
+  /* ---------- cursor: small dot that trails a little, grows over anything you can press ---------- */
+  const cur = document.querySelector('.cursor');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
+    document.documentElement.classList.add('has-cursor');
+    let mx=-100,my=-100,px=-100,py=-100;
+    addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.classList.add('on');
+      cur.classList.toggle('big', !!e.target.closest('a,button,[role="button"]')); }, {passive:true});
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    (function loop(){ px+=(mx-px)*.16; py+=(my-py)*.16; cur.style.transform=`translate(${px}px,${py}px)`; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
+</html>

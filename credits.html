@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits | Undeclared</title>
+<meta name="description" content="Sources, images, and tools used to make Undeclared.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06080F;
+  --gold:#D8B46A;
+  --gold-hi:#F2DFA8;
+  --text:#ECE6D8;
+  --soft:#A7AFBD;
+  --display:"Marcellus",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in:cubic-bezier(.7,0,.84,0);
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--text);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold-hi);text-underline-offset:3px}
+::selection{background:rgba(216,180,106,.35)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 80% 0%,#13213A 0%,#0A1120 45%,var(--night) 80%)}
+.sky::after{content:"";position:absolute;inset:-4% -5%;background:url(disc-dust.jpg) center/cover no-repeat;mix-blend-mode:screen;opacity:.45}
+
+/* page transition: 0.4s in, 0.3s out */
+.page{position:relative;z-index:2;animation:pageIn .4s var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.leaving .page{animation:pageOut .3s var(--ease-in) both}
+@keyframes pageOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
+
+/* lagging dot cursor */
+@media (hover:hover) and (pointer:fine){ html.has-cursor, html.has-cursor *{cursor:none !important} }
+.cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:var(--gold-hi);box-shadow:0 0 12px rgba(242,223,168,.7);opacity:0;
+  transition:width .3s var(--ease-out),height .3s var(--ease-out),margin .3s var(--ease-out),background .3s,opacity .2s}
+.cursor.big{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(242,223,168,.12);border:1px solid rgba(242,223,168,.8)}
+.cursor.on{opacity:1}
+
+.bar{display:flex;align-items:center;justify-content:space-between;padding:20px max(20px,4vw)}
+.bar a{font-family:var(--display);text-decoration:none;color:var(--text);letter-spacing:.04em}
+.bar .mark{font-size:22px}
+.bar .home{font-size:17px;color:var(--soft)}
+
+main{max-width:760px;margin:0 auto;padding:clamp(40px,9vh,96px) max(20px,5vw) 40px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,7vw,72px);line-height:1.05;margin:0 0 .5em;color:var(--gold-hi)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,34px);margin:2.2em 0 .6em;color:var(--gold-hi)}
+p{margin:0 0 1em;max-width:62ch}
+.lead{color:var(--soft);font-style:italic}
+.works{list-style:none;margin:0;padding:0}
+.works li{padding-left:2em;text-indent:-2em;margin:0 0 1em;max-width:66ch;overflow-wrap:anywhere}
+
+footer{position:relative;z-index:2;padding:22px max(20px,4vw) 34px;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){
+  .page,body.leaving .page{animation:none}
+  .cursor{display:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div>
+
+<div class="page">
+<header class="bar">
+  <a class="mark" href="index.html">Undeclared</a>
+  <a class="home" href="index.html">Home</a>
+</header>
+
+<main>
+  <h1>Credits</h1>
+  <p class="lead">Sources are listed in MLA format.</p>
+
+  <h2>Works Cited</h2>
+  <ul class="works">
+    <li>Federal Reserve Bank of New York. “The Labor Market for Recent College Graduates.” <i>Federal Reserve Bank of New York</i>, www.newyorkfed.org/research/college-labor-market. Accessed 1 Dec. 2026.</li>
+    <li>Mandery, Evan. “The Case Against Private College Admissions Counselors.” <i>TIME</i>, 2 Dec. 2022, time.com/6237286/private-college-counselors-gatekeepers/.</li>
+    <li>McAdams, Dan P. “The Psychology of Life Stories.” <i>Review of General Psychology</i>, vol. 5, no. 2, 2001, pp. 100–122.</li>
+    <li>Park, Julie J., and Brian Heseung Kim. “Extracurricular Involvement in High School Is Not a Level Playing Field.” <i>Brookings Institution</i>, 17 May 2023, www.brookings.edu/articles/extracurricular-involvement-in-high-school-is-not-a-level-playing-field/.</li>
+    <li>Savickas, Mark L. “Life Design: A Paradigm for Career Intervention in the 21st Century.” <i>Journal of Counseling &amp; Development</i>, vol. 90, no. 1, 2012, pp. 13–19.</li>
+  </ul>
+  <p>Opportunity listings link to their own official websites.</p>
+
+  <h2>Images</h2>
+  <p>Some images on this site were found on Xiaohongshu. The original creators could not be identified, and the images are used only for this school project, not for profit. For any concerns, please contact <a href="mailto:lanp01@student.psdr3.org">lanp01@student.psdr3.org</a>.</p>
+
+  <h2>Tools</h2>
+  <p>This site borrowed much existing coding information shared on different websites.</p>
+</main>
+
+<footer>
+  <span>Undeclared, Independent Student Project</span>
+  <a href="index.html">Home</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  document.addEventListener('click',e=>{
+    const a = e.target.closest('a[href]');
+    if(!a || a.target==='_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if(!href || href.startsWith('#') || /^https?:/i.test(href) || href.startsWith('mailto:')) return;
+    e.preventDefault();
+    if(reduce){ location.href = href; return; }
+    document.body.classList.add('leaving');
+    setTimeout(()=>{ location.href = href; }, 300);
+  });
+  addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
+
+  const cur = document.querySelector('.cursor');
+  if(fine && !reduce){
+    document.documentElement.classList.add('has-cursor');
+    let x=-100,y=-100,px=-100,py=-100;
+    addEventListener('mousemove',e=>{ x=e.clientX; y=e.clientY; cur.classList.add('on');
+      cur.classList.toggle('big', !!e.target.closest('a,button,input,textarea,select,label')); },{passive:true});
+    document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
+    (function loop(){ px+=(x-px)*.16; py+=(y-py)*.16; cur.style.transform=`translate(${px}px,${py}px)`; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
+</html>

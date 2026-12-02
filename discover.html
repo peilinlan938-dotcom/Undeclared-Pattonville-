@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover Yourself | Undeclared</title>
+<meta name="description" content="Start from your own story. Step 1 tells it, Step 2 looks closer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06080F;
+  --navy:#0D1626;
+  --ink:#2C4566;
+  --gold:#D8B46A;
+  --gold-hi:#F2DFA8;
+  --sea:#6FD6CB;
+  --text:#ECE6D8;
+  --soft:#A7AFBD;
+  --glass:rgba(255,255,255,.10);
+  --glass-strong:rgba(255,255,255,.15);
+  --edge:rgba(255,255,255,.22);
+  --display:"Marcellus",Georgia,serif;
+  --serif:"Newsreader",Georgia,serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in:cubic-bezier(.7,0,.84,0);
+}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text);font-family:var(--serif);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(216,180,106,.35)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* page transition */
+.page{position:relative;z-index:2;animation:pageIn .4s var(--ease-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.leaving .page{animation:pageOut .3s var(--ease-in) both}
+@keyframes pageOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
+
+/* cursor */
+@media (hover:hover) and (pointer:fine){ html.has-cursor, html.has-cursor *{cursor:none !important} }
+.cursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  background:var(--gold-hi);box-shadow:0 0 12px rgba(242,223,168,.7);opacity:0;
+  transition:width .3s var(--ease-out),height .3s var(--ease-out),margin .3s var(--ease-out),background .3s,opacity .2s}
+.cursor.big{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(242,223,168,.12);border:1px solid rgba(242,223,168,.8)}
+.cursor.on{opacity:1}
+
+/* ---------- fixed night background ---------- */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 80% at 80% 0%,#13213A 0%,#0A1120 45%,var(--night) 80%)}
+.sky .dust{position:absolute;left:-5%;top:-4%;width:110%;height:150%;background:url(disc-dust.jpg) center/cover no-repeat;mix-blend-mode:screen;opacity:.55;will-change:transform}
+.sky .sea-glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:60%;background:radial-gradient(50% 50% at 30% 60%,rgba(111,214,203,.10),transparent 70%)}
+#motes{position:absolute;inset:0;width:100%;height:100%}
+#fireworks{position:fixed;inset:0;z-index:5;pointer-events:none;width:100%;height:100%}
+
+/* ---------- bar ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;padding:16px max(20px,4vw);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.bar.solid{background:rgba(6,8,15,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)}
+.mark{font-family:var(--display);font-size:19px;letter-spacing:.1em;text-decoration:none;margin-right:auto;color:var(--gold-hi)}
+.bar nav a{font-size:16px;text-decoration:none;padding:8px 14px;border-radius:999px;color:var(--soft);transition:color .2s,background .2s}
+.bar nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+/* ---------- glass ---------- */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(0,0,0,.7)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 140px;overflow:hidden;cursor:pointer}
+.moon{position:absolute;top:13vh;right:12vw;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 42% 40%,#FFF8E2 0%,#F1E4BE 45%,#D9C58F 75%);
+  box-shadow:0 0 40px 10px rgba(242,223,168,.25),0 0 120px 40px rgba(242,223,168,.10);opacity:.9}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(58px,10.5vw,168px);line-height:.95;letter-spacing:.015em;margin:0;
+  color:var(--text);text-shadow:0 0 50px rgba(242,223,168,.18)}
+.hero h1 span{display:block}
+.tell{margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:13px 26px;border-radius:999px;border:1px solid rgba(242,223,168,.45);
+  background:rgba(242,223,168,.06);color:var(--gold-hi);font-family:var(--display);font-size:clamp(18px,1.7vw,22px);letter-spacing:.06em;cursor:pointer;
+  transition:background .3s var(--ease-out),box-shadow .3s var(--ease-out),border-color .3s}
+.tell:hover{background:rgba(242,223,168,.14);border-color:rgba(242,223,168,.85);box-shadow:0 0 34px rgba(242,223,168,.35)}
+.tell .spark{width:7px;height:7px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 10px var(--gold-hi);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.wave{position:absolute;left:0;right:0;bottom:0;height:46vh;background:url(disc-wave.jpg) center bottom/cover no-repeat;mix-blend-mode:screen;opacity:.85;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 45%,#000 75%,transparent)}
+
+/* ---------- sections ---------- */
+.section{position:relative;padding:clamp(80px,13vh,150px) max(20px,5vw)}
+.narrow{max-width:760px;margin:0 auto}
+.wide{max-width:1120px;margin:0 auto}
+.intro-card{padding:clamp(28px,4vw,48px)}
+.intro-card p{margin:0;font-size:clamp(20px,1.8vw,24px);line-height:1.55}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- question swap ---------- */
+.swap{position:relative;height:330vh}
+.swap-stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center;padding:90px max(20px,5vw) 60px}
+.swap-grid{max-width:1120px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.col-head{font-family:var(--display);font-size:clamp(18px,1.6vw,22px);letter-spacing:.05em;margin-bottom:26px;color:var(--soft)}
+.col-head.n{color:var(--gold)}
+.slots{position:relative;min-height:15em}
+.q{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(16px)}
+.q p{margin:0;font-family:var(--display);font-size:clamp(26px,3.1vw,44px);line-height:1.2}
+.q .tag{display:inline-block;margin-top:18px;font-size:15px;font-style:italic;color:var(--soft)}
+.left .q p{color:var(--text);text-decoration-line:line-through;text-decoration-color:rgba(236,230,216,0);text-decoration-thickness:2px;transition:color .5s,text-decoration-color .5s}
+.left .q.struck p{color:rgba(236,230,216,.38);text-decoration-color:rgba(216,180,106,.75)}
+.right .q p{color:var(--gold-hi);text-shadow:0 0 30px rgba(242,223,168,.25)}
+.right .q .tag{color:var(--gold)}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:40px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,transform .3s var(--ease-out)}
+.dots i.on{background:var(--gold);transform:scale(1.4)}
+/* static version: phones and reduced motion */
+.swap.static{height:auto}
+.swap.static .swap-stage{position:relative;height:auto;padding-top:40px}
+.swap.static .swap-grid{grid-template-columns:1fr;gap:0}
+.swap.static .col-head,.swap.static .dots{display:none}
+.pairs-static{display:none}
+.swap.static .swap-grid{display:none}
+.swap.static .pairs-static{display:grid;gap:18px;max-width:760px;margin:0 auto}
+.pair{padding:24px}
+.pair .lab{font-size:14px;color:var(--soft);letter-spacing:.03em}
+.pair .lab.n{color:var(--gold)}
+.pair .old{margin:4px 0 16px;color:rgba(236,230,216,.45);text-decoration:line-through;text-decoration-color:rgba(216,180,106,.7);font-size:19px}
+.pair .new{margin:4px 0 0;color:var(--gold-hi);font-family:var(--display);font-size:23px;line-height:1.25}
+.pair .tag{display:block;margin-top:8px;font-size:14px;font-style:italic;color:var(--soft)}
+
+/* ---------- steps ---------- */
+.step-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.step-head .num{font-family:var(--display);font-size:clamp(20px,1.8vw,24px);color:var(--gold);letter-spacing:.06em}
+.step-head h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,5.2vw,72px);line-height:1;margin:0}
+.prose{padding:clamp(26px,3.6vw,42px);margin-bottom:22px}
+.prose p{margin:0 0 1em}
+.prose p:last-child{margin:0}
+.lead{font-size:clamp(19px,1.6vw,21px);margin:34px 0 16px}
+
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:18px 20px;border-radius:18px;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  transition:background .3s var(--ease-out),border-color .3s,box-shadow .3s var(--ease-out),transform .3s var(--ease-out)}
+.opt:hover{border-color:rgba(242,223,168,.5);transform:translateY(-2px)}
+.opt[aria-checked="true"],.opt[aria-pressed="true"]{background:rgba(242,223,168,.12);border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 0 30px -6px rgba(242,223,168,.35)}
+.opt .t{font-family:var(--display);font-size:21px;letter-spacing:.02em;display:block}
+.opt .d{font-size:15.5px;color:var(--soft);display:block;margin-top:4px;line-height:1.45}
+.opt .check{position:absolute;top:14px;right:14px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.opt[aria-checked="true"] .check,.opt[aria-pressed="true"] .check{background:var(--gold);border-color:var(--gold)}
+.opt .check svg{opacity:0;transition:opacity .2s}
+.opt[aria-checked="true"] .check svg,.opt[aria-pressed="true"] .check svg{opacity:1}
+.opt[aria-disabled="true"]{opacity:.4;pointer-events:none}
+
+/* prompt panel (glassmorphism) */
+.panel{background:var(--glass-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 34px 70px -34px rgba(0,0,0,.8);overflow:hidden}
+.panel-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.panel-top .name{font-family:var(--display);font-size:18px;letter-spacing:.04em;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);cursor:pointer;font-size:15.5px;
+  transition:background .25s,border-color .25s,transform .25s var(--ease-out)}
+.btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+.btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#1A1406;border-color:transparent;box-shadow:0 10px 24px -10px rgba(216,180,106,.7)}
+.btn.gold:hover{transform:translateY(-1px)}
+.btn.done{background:var(--sea);color:#06231F;border-color:transparent}
+.added{padding:16px 20px 0;font-size:15px;color:var(--gold-hi);white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+.added:empty{display:none}
+.added .hl{animation:flash .6s var(--ease-out)}
+@keyframes flash{from{background:rgba(242,223,168,.25)}to{background:transparent}}
+.code{position:relative;margin:0;padding:16px 20px 22px;max-height:13.5em;overflow:hidden;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;color:rgba(236,230,216,.82);
+  transition:max-height .45s var(--ease-out)}
+.code::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(to bottom,transparent,rgba(24,30,44,.96));transition:opacity .3s}
+.panel.open .code{max-height:70vh;overflow:auto}
+.panel.open .code::after{opacity:0}
+.credit{margin:10px 4px 0;font-size:14px;color:var(--soft);font-style:italic}
+.note{font-size:16.5px;color:var(--soft);margin:18px 4px 0}
+.note b{color:var(--text);font-weight:500}
+
+.notes-box{margin-top:44px;padding:clamp(22px,3vw,32px)}
+.notes-box h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0 0 4px}
+.notes-box p{margin:0 0 14px;color:var(--soft)}
+textarea{width:100%;min-height:150px;resize:vertical;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(6,8,15,.45);color:var(--text);
+  font:16px/1.55 var(--serif);transition:border-color .25s}
+textarea:focus{outline:none;border-color:var(--gold)}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.msg{font-size:15px;color:var(--sea);min-height:1.4em}
+
+.situations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sub{font-family:var(--display);font-weight:400;font-size:23px;letter-spacing:.02em;margin:40px 0 6px}
+.hint{margin:0 0 16px;color:var(--soft);font-size:16px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+/* next */
+.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.next-card{display:block;padding:26px;text-decoration:none;transition:transform .32s var(--ease-out),border-color .3s}
+.next-card:hover{transform:translateY(-3px);border-color:rgba(242,223,168,.6)}
+.next-card .t{font-family:var(--display);font-size:24px;color:var(--gold-hi);display:block;margin-bottom:6px}
+.next-card .d{color:var(--soft);font-size:16.5px}
+.end-wave{position:relative;height:38vh;margin:-10vh calc(-1 * max(20px,5vw)) 0;background:url(disc-wave.jpg) center bottom/cover no-repeat;mix-blend-mode:screen;opacity:.7;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 55%,#000 85%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 55%,#000 85%,transparent)}
+footer{position:relative;padding:22px max(20px,4vw) 34px;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.08);background:var(--night)}
+footer a{text-decoration:none}
+
+@media (max-width:860px){
+  .times,.situations,.levels,.next-grid{grid-template-columns:1fr}
+  .moon{width:44px;height:44px;right:8vw;top:12vh}
+  .bar nav a.hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><div class="dust" id="dust"></div><div class="sea-glow"></div><canvas id="motes"></canvas></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<div class="page">
+<header class="bar" id="bar">
+  <a class="mark" href="index.html">Undeclared</a>
+  <nav aria-label="This page">
+    <a href="#step1">Step 1</a>
+    <a href="#step2">Step 2</a>
+    <a class="hide-sm" href="index.html">Home</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Opening -->
+  <section class="hero" id="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div>
+      <h1><span>Discover</span><span>Yourself</span></h1>
+      <button class="tell" id="tell" type="button"><span class="spark" aria-hidden="true"></span>Tell me your story</button>
+    </div>
+    <div class="wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. Intro -->
+  <section class="section" id="intro">
+    <div class="narrow glass intro-card reveal">
+      <p>This process does not require you to have an interest in mind. It starts from your own story and helps you notice questions that may be worth exploring. The goal is not to define who you are, but to give you more ways to explore who you might become.</p>
+    </div>
+  </section>
+
+  <!-- 3. Questions -->
+  <section class="swap" id="swap" aria-label="Self-report questions compared with narrative questions">
+    <div class="swap-stage">
+      <div class="swap-grid">
+        <div class="left">
+          <div class="col-head">Self-report questions</div>
+          <div class="slots">
+            <div class="q"><p>What are you passionate about?</p><span class="tag">Social desirability bias</span></div>
+            <div class="q"><p>Describe yourself in three words.</p></div>
+            <div class="q"><p>Tell us about yourself.</p></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="col-head n">Narrative questions</div>
+          <div class="slots">
+            <div class="q"><p>What bothers you that does not seem to bother anyone else?</p></div>
+            <div class="q"><p>When you were younger, what did people around you praise or notice about you? Did you believe them?</p><span class="tag">Narrative identity (McAdams)</span></div>
+            <div class="q"><p>What story about your life have you told more than once?</p><span class="tag">Small stories (Bamberg and Georgakopoulou)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="pairs-static">
+        <div class="glass pair"><div class="lab">Self-report questions</div><p class="old">What are you passionate about?</p><span class="tag" style="margin:-10px 0 14px">Social desirability bias</span><div class="lab n">Narrative questions</div><p class="new">What bothers you that does not seem to bother anyone else?</p></div>
+        <div class="glass pair"><div class="lab">Self-report questions</div><p class="old">Describe yourself in three words.</p><div class="lab n">Narrative questions</div><p class="new">When you were younger, what did people around you praise or notice about you? Did you believe them?</p><span class="tag">Narrative identity (McAdams)</span></div>
+        <div class="glass pair"><div class="lab">Self-report questions</div><p class="old">Tell us about yourself.</p><div class="lab n">Narrative questions</div><p class="new">What story about your life have you told more than once?</p><span class="tag">Small stories (Bamberg and Georgakopoulou)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Step 1 -->
+  <section class="section" id="step1">
+    <div class="wide">
+      <div class="step-head reveal"><span class="num">Step 1</span><h2>Tell your story</h2></div>
+      <div class="glass prose reveal">
+        <p>The purpose of Step 1 is to help you tell your story, from your earliest memories to the future you picture, at your own pace and in your own order. Research on how people tell their lives, from career counselors (Savickas) and psychologists (McAdams) to my own oral history fieldwork, finds that when you are asked direct self-report questions like "What do you like?", you often give answers shaped by what is around you: what your family values, what your community emphasizes, what feels safe to say out loud (what psychologists call social desirability bias), and what you already know how to explain. In contrast, when you answer narrative questions about specific moments in your life, it becomes easier to notice the people, concerns, and questions that have shaped you, even when they are hard to name.</p>
+        <p>For this step, we recommend using an AI tool that only listens and asks deeper questions about your story. It is told not to comment on, label, or decide anything for you. At the end, you will receive your life portrait, key scenes, topics worth exploring, open questions, and Story notes. You can correct or reject any part of it.</p>
+      </div>
+
+      <p class="lead reveal">Choose your time, then copy this prompt into an AI tool.</p>
+      <div class="times reveal" role="radiogroup" aria-label="Session length" id="times">
+        <button type="button" class="opt" role="radio" aria-checked="false" data-v="Quick Start (5 to 10 minutes)"><span class="t">Quick Start</span><span class="d">5 to 10 minutes</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="true" data-v="Explore (15 to 20 minutes)"><span class="t">Explore</span><span class="d">15 to 20 minutes</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-v="Deep Dive (30 to 45 minutes)"><span class="t">Deep Dive</span><span class="d">30 to 45 minutes</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+      </div>
+
+      <div class="panel reveal" id="p1">
+        <div class="panel-top">
+          <span class="name">Step 1 prompt</span>
+          <button type="button" class="btn" data-expand>Show full prompt</button>
+          <button type="button" class="btn gold" id="copy1">Copy prompt</button>
+        </div>
+        <div class="added" id="added1"></div>
+        <pre class="code" id="code1"></pre>
+      </div>
+      <p class="credit">Most of this prompt combines prompts shared online by other people.</p>
+
+      <p class="note reveal"><b>For privacy,</b> when using AI, keep personal information, such as full names, addresses, and phone numbers, out of your answers. Use first names or words like "my friend" instead.</p>
+      <p class="note reveal">You can also talk through the same topics with someone you trust, such as friends, teachers, or counselors.</p>
+
+      <div class="glass notes-box reveal">
+        <h3>Story notes</h3>
+        <p>Paste your Story notes here.</p>
+        <textarea id="notes" aria-label="Story notes"></textarea>
+        <div class="row"><button type="button" class="btn" id="copyCont">Copy continuing prompt</button><span class="msg" id="msgCont" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Step 2 -->
+  <section class="section" id="step2">
+    <div class="wide">
+      <div class="step-head reveal"><span class="num">Step 2</span><h2>Look Closer</h2></div>
+      <div class="glass prose reveal">
+        <p>The purpose of Step 2 is to analyze your story and situation with you and, when you are ready, plan your next steps together.</p>
+        <p>Step 2 is optional. Bring your Story notes, make your selections, and begin your conversation.</p>
+      </div>
+
+      <h3 class="sub reveal">Your situation</h3>
+      <p class="hint reveal">Choose one to three.</p>
+      <div class="situations reveal" id="situations">
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 1 — Uncertain Interest"><span class="t">Uncertain Interest</span><span class="d">I am not sure what I like, I lost interest in something, or I am good at something I do not enjoy.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 2 — Competing Directions"><span class="t">Competing Directions</span><span class="d">I have more than one direction, or people around me disagree with mine.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 3 — Nothing Yet"><span class="t">Nothing Yet</span><span class="d">I feel nothing about anything so far.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 4 — Not My Own"><span class="t">Not My Own</span><span class="d">My choices feel shaped by other people's expectations.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 5 — Ready to Move"><span class="t">Ready to Move</span><span class="d">I know my direction but not how to start.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" aria-pressed="false" data-v="Mode 6 — Working Within Limits"><span class="t">Working Within Limits</span><span class="d">I face limits and worry about my options.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+      </div>
+
+      <h3 class="sub reveal">Intensity</h3>
+      <div class="levels reveal" role="radiogroup" aria-label="Intensity" id="levels">
+        <button type="button" class="opt" role="radio" aria-checked="true" data-v="Gentle"><span class="t">Gentle</span><span class="d">Open and patient. Follows your lead.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-v="Direct"><span class="t">Direct</span><span class="d">Warm but honest. Names gaps and contradictions.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+        <button type="button" class="opt" role="radio" aria-checked="false" data-v="Challenge"><span class="t">Challenge</span><span class="d">Rigorous. Holds its position until you give evidence.</span><span class="check"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="#1A1406" stroke-width="1.8"><path d="M1 4.5l3 3L10 1"/></svg></span></button>
+      </div>
+
+      <h3 class="sub reveal">Story notes</h3>
+      <p class="hint reveal">Paste your Story notes here.</p>
+      <textarea id="notes2" class="reveal" aria-label="Story notes for Step 2"></textarea>
+
+      <div class="panel reveal" id="p2" style="margin-top:28px">
+        <div class="panel-top">
+          <span class="name">Step 2 prompt</span>
+          <button type="button" class="btn" data-expand>Show full prompt</button>
+          <button type="button" class="btn gold" id="copy2">Copy prompt</button>
+        </div>
+        <div class="added" id="added2"></div>
+        <pre class="code" id="code2"></pre>
+      </div>
+      <p class="credit">You can switch situation or intensity during the conversation. This is an educational exercise, not psychological assessment.</p>
+      <p class="msg" id="msg2" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 6. Next -->
+  <section class="section" style="padding-bottom:0">
+    <div class="wide">
+      <div class="step-head reveal"><h2 style="font-size:clamp(34px,4vw,54px)">Where to next?</h2></div>
+      <div class="next-grid reveal">
+        <a class="glass next-card" href="opportunity-lab.html"><span class="t">Opportunity Lab</span><span class="d">To find programs, competitions, and research.</span></a>
+        <a class="glass next-card" href="peer-hub.html"><span class="t">Peer Hub</span><span class="d">To share your ideas and find people to work with.</span></a>
+      </div>
+    </div>
+    <div class="end-wave" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Undeclared, Independent Student Project</span>
+  <span style="display:flex;gap:18px"><a href="credits.html">Credits</a><a href="index.html">Home</a></span>
+</footer>
+</div>
+
+<script src="prompts.js"></script>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const P = window.UNDECLARED_PROMPTS || {step1:'',step2:'',continuing:''};
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k){ try{ return localStorage.getItem(k) || ''; }catch(e){ return ''; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  async function copy(text){
+    try{ await navigator.clipboard.writeText(text); return true; }
+    catch(e){
+      const t=document.createElement('textarea'); t.value=text; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} t.remove(); return ok;
+    }
+  }
+  function flashBtn(btn, label){
+    const old = btn.dataset.label || btn.textContent; btn.dataset.label = old;
+    btn.textContent = label; btn.classList.add('done');
+    clearTimeout(btn._t); btn._t = setTimeout(()=>{ btn.textContent = old; btn.classList.remove('done'); }, 1800);
+  }
+
+  /* ---------- background motes + parallax ---------- */
+  const mc = $('#motes'), mx = mc.getContext('2d'); let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2), motes=[];
+  function size(){ W=innerWidth; H=innerHeight; [mc,fc].forEach(c=>{ c.width=W*DPR; c.height=H*DPR; }); mx.setTransform(DPR,0,0,DPR,0,0); fx.setTransform(DPR,0,0,DPR,0,0);
+    const n = Math.round(Math.min(90, W*H/16000)); motes = Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.12,vy:-Math.random()*.18-.04,a:Math.random()*.6+.2,p:Math.random()*6.28})); }
+  const fc = $('#fireworks'), fx = fc.getContext('2d');
+  size(); addEventListener('resize', size);
+  const dust = $('#dust');
+  let sparks = [];
+
+  /* ---------- fireworks ---------- */
+  const COLORS = ['242,223,168','216,180,106','255,247,226','216,180,106','111,214,203'];
+  function burst(x,y,power=1){
+    if(reduce) return;
+    const n = Math.round(90*power);
+    for(let i=0;i<n;i++){
+      const ang = Math.random()*Math.PI*2, sp = (Math.random()*0.7+0.3)*6.2*power;
+      sparks.push({x,y,px:x,py:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,decay:Math.random()*.012+.011,c:COLORS[(Math.random()*COLORS.length)|0],w:Math.random()*1.6+.8});
+    }
+    for(let i=0;i<14;i++) sparks.push({x,y,px:x,py:y,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,life:1,decay:.006,c:'255,247,226',w:2.2,glow:true});
+  }
+
+  function frame(){
+    mx.clearRect(0,0,W,H);
+    for(const m of motes){
+      m.x+=m.vx; m.y+=m.vy; m.p+=.02; if(m.y<-5){m.y=H+5;m.x=Math.random()*W} if(m.x<-5)m.x=W+5; if(m.x>W+5)m.x=-5;
+      mx.beginPath(); mx.arc(m.x,m.y,m.r,0,6.283); mx.fillStyle=`rgba(242,223,168,${m.a*(.6+.4*Math.sin(m.p))})`; mx.fill();
+    }
+    fx.clearRect(0,0,W,H);
+    if(sparks.length){
+      fx.globalCompositeOperation='lighter';
+      sparks = sparks.filter(s=>s.life>0);
+      for(const s of sparks){
+        s.px=s.x; s.py=s.y; s.vx*=.965; s.vy=s.vy*.965+.055; s.x+=s.vx; s.y+=s.vy; s.life-=s.decay;
+        const a = Math.max(s.life,0);
+        fx.strokeStyle=`rgba(${s.c},${a})`; fx.lineWidth=s.w; fx.lineCap='round';
+        fx.beginPath(); fx.moveTo(s.px,s.py); fx.lineTo(s.x,s.y); fx.stroke();
+        if(s.glow){ fx.beginPath(); fx.arc(s.x,s.y,3,0,6.283); fx.fillStyle=`rgba(${s.c},${a*.5})`; fx.fill(); }
+      }
+      fx.globalCompositeOperation='source-over';
+    }
+    if(!reduce){ const max = Math.max(document.documentElement.scrollHeight - H, 1); dust.style.transform = `translateY(${-(scrollY/max)*H*.4}px)`; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* opening: three bursts around the title */
+  if(!reduce){
+    const h = $('.hero h1');
+    setTimeout(()=>{ const r=h.getBoundingClientRect(); burst(r.left+r.width*.22, r.top+r.height*.1, 1); }, 450);
+    setTimeout(()=>{ const r=h.getBoundingClientRect(); burst(r.left+r.width*.8, r.top+r.height*.25, .9); }, 900);
+    setTimeout(()=>{ const r=h.getBoundingClientRect(); burst(r.left+r.width*.5, r.top-30, 1.15); }, 1350);
+  }
+  $('#hero').addEventListener('click', e=>{
+    if(e.target.closest('#tell')) return;
+    burst(e.clientX, e.clientY, 1);
+  });
+  $('#tell').addEventListener('click', e=>{
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left+r.width/2, r.top+r.height/2, 1.25);
+    setTimeout(()=>$('#intro').scrollIntoView({behavior: reduce?'auto':'smooth'}), reduce?0:550);
+  });
+
+  /* ---------- bar + reveal ---------- */
+  const bar = $('#bar');
+  addEventListener('scroll',()=>bar.classList.toggle('solid', scrollY>innerHeight*.6),{passive:true});
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- question swap (scroll) ---------- */
+  const swap = $('#swap');
+  const L = [...swap.querySelectorAll('.left .q')], R = [...swap.querySelectorAll('.right .q')], dots=[...swap.querySelectorAll('.dots i')];
+  const staticMode = reduce || innerWidth < 760;
+  if(staticMode){ swap.classList.add('static'); }
+  else{
+    const outE = t=>1-Math.pow(1-t,3);
+    function setQ(el,o,y){ el.style.opacity=o; el.style.transform=`translateY(${y}px)`; }
+    function upd(){
+      const r = swap.getBoundingClientRect(), total = r.height - innerHeight;
+      const p = Math.min(Math.max(-r.top/total,0),.9999)*3;      // 0..3
+      const i = Math.floor(p), t = p - i;                         // pair index, progress in pair
+      L.forEach((el,k)=>{
+        if(k!==i){ setQ(el,0,k<i?-16:16); el.classList.remove('struck'); return; }
+        const inA = outE(Math.min(t/.18,1)), outA = t>.82 ? (t-.82)/.18 : 0;
+        setQ(el, inA*(1-outA), 16*(1-inA) - 16*outA);
+        el.classList.toggle('struck', t>.32);
+      });
+      R.forEach((el,k)=>{
+        if(k!==i){ setQ(el,0,k<i?-16:16); return; }
+        const s = Math.min(Math.max((t-.38)/.2,0),1), e2 = t>.82 ? (t-.82)/.18 : 0;
+        const a = outE(s);
+        setQ(el, a*(1-e2), 16*(1-a) - 16*e2);
+      });
+      dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+    }
+    addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  }
+
+  /* ---------- choice groups ---------- */
+  function radio(group, onChange){
+    const opts=[...group.querySelectorAll('.opt')];
+    opts.forEach(o=>o.addEventListener('click',()=>{ opts.forEach(x=>x.setAttribute('aria-checked', String(x===o))); onChange(); }));
+    return ()=> (opts.find(o=>o.getAttribute('aria-checked')==='true')||{}).dataset?.v || '';
+  }
+  const getTime = radio($('#times'), build1);
+  const getLevel = radio($('#levels'), build2);
+  const sitOpts = [...document.querySelectorAll('#situations .opt')];
+  sitOpts.forEach(o=>o.addEventListener('click',()=>{
+    o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed')!=='true'));
+    const n = sitOpts.filter(x=>x.getAttribute('aria-pressed')==='true').length;
+    sitOpts.forEach(x=>x.setAttribute('aria-disabled', String(n>=3 && x.getAttribute('aria-pressed')!=='true')));
+    build2();
+  }));
+  const getSits = ()=> sitOpts.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.v);
+
+  /* ---------- prompt panels ---------- */
+  document.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>{
+    const p=b.closest('.panel'); const open=p.classList.toggle('open'); b.textContent = open ? 'Show less' : 'Show full prompt';
+  }));
+  $('#code1').textContent = P.step1; $('#code2').textContent = P.step2;
+
+  function extra1(){ return `SESSION LENGTH CHOSEN\nThe student has already chosen: ${getTime()}.`; }
+  function build1(){ setAdded($('#added1'), extra1()); }
+  function extra2(){
+    const sits = getSits(), notes = ($('#notes2').value||'').trim();
+    return `MY SELECTIONS\nSituation: ${sits.length? sits.join('; ') : '(not chosen yet)'}\nIntensity: ${getLevel()}\n\nMY STORY NOTES\n${notes || '(paste your Story notes above)'}`;
+  }
+  function build2(){
+    const notes = ($('#notes2').value||'').trim();
+    const shown = extra2().replace(/MY STORY NOTES\n[\s\S]*$/, 'MY STORY NOTES\n' + (notes ? (notes.length>160 ? notes.slice(0,160)+'…' : notes) : '(paste your Story notes above)'));
+    setAdded($('#added2'), shown);
+  }
+  function setAdded(el, text){
+    if(el.textContent === text) return;
+    el.innerHTML=''; const s=document.createElement('span'); s.textContent=text; if(!reduce) s.className='hl'; el.appendChild(s);
+  }
+
+  /* ---------- Story notes (kept only in this browser) ---------- */
+  const n1=$('#notes'), n2=$('#notes2');
+  n1.value = n2.value = store.get('ud-notes');
+  function syncFrom(src, dst){ dst.value = src.value; store.set('ud-notes', src.value); build2(); }
+  n1.addEventListener('input',()=>syncFrom(n1,n2));
+  n2.addEventListener('input',()=>syncFrom(n2,n1));
+  build1(); build2();
+
+  $('#copy1').addEventListener('click', async e=>{
+    const ok = await copy(P.step1 + '\n\n' + extra1());
+    flashBtn(e.currentTarget, ok ? 'Copied' : 'Copy failed');
+  });
+  $('#copyCont').addEventListener('click', async e=>{
+    const notes = n1.value.trim();
+    if(!notes){ $('#msgCont').textContent = 'Paste your Story notes first.'; n1.focus(); return; }
+    $('#msgCont').textContent = '';
+    const ok = await copy(P.step1 + '\n\n' + P.continuing + '\n\nMY STORY NOTES\n' + notes);
+    flashBtn(e.currentTarget, ok ? 'Copied' : 'Copy failed');
+  });
+  $('#copy2').addEventListener('click', async e=>{
+    const msg = $('#msg2');
+    if(!getSits().length){ msg.textContent = 'Choose at least one situation first.'; return; }
+    msg.textContent = '';
+    const ok = await copy(P.step2 + '\n\n' + extra2());
+    flashBtn(e.currentTarget, ok ? 'Copied' : 'Copy failed');
+  });
+
+  /* ---------- page transition ---------- */
+  document.addEventListener('click',e=>{
+    const a = e.target.closest('a[href]');
+    if(!a || a.target==='_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if(!href || href.startsWith('#') || /^https?:/i.test(href) || href.startsWith('mailto:')) return;
+    e.preventDefault();
+    if(reduce){ location.href = href; return; }
+    document.body.classList.add('leaving');
+    setTimeout(()=>{ location.href = href; }, 300);
+  });
+  addEventListener('pageshow',()=>document.body.classList.remove('leaving'));
+
+  /* ---------- cursor ---------- */
+  const cur = $('.cursor');
+  if(fine && !reduce){
+    document.documentElement.classList.add('has-cursor');
+    let x=-100,y=-100,px=-100,py=-100;
+    addEventListener('mousemove',e=>{ x=e.clientX; y=e.clientY; cur.classList.add('on');
+      cur.classList.toggle('big', !!e.target.closest('a,button,[role="button"],input,textarea,select,label')); },{passive:true});
+    document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
+    (function loop(){ px+=(x-px)*.16; py+=(y-py)*.16; cur.style.transform=`translate(${px}px,${py}px)`; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
+</html>
